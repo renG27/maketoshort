@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_inherit_so_smart_button" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.so</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+
+            <!-- Keep your smart buttons -->
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" type="object" name="action_view_source_so" icon="fa-shopping-cart" attrs="{'invisible': [('sale_order_id', '=', False)]}">
+                    <div class="o_field_widget o_stat_info"><span class="o_stat_text">Source SO</span></div>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_view_parent_mo" icon="fa-level-up" attrs="{'invisible': [('parent_mo_id', '=', False)]}">
+                    <div class="o_field_widget o_stat_info"><span class="o_stat_text">Parent MO</span></div>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_view_child_mos" icon="fa-level-down" attrs="{'invisible': [('child_mo_count', '=', 0)]}">
+                    <field name="child_mo_count" widget="statinfo" string="Child MOs"/>
+                </button>
+            </div>
+
+            <!-- Insert Job Order under Responsible -->
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="sale_order_id"/>
+                <field name="parent_mo_id"/>
+                <field name="job_order"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Inherit Manufacturing Order Tree View -->
+    <record id="view_mrp_production_tree_inherit_job_order" model="ir.ui.view">
+        <field name="name">mrp.production.tree.inherit.job.order</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <!-- Add job_order after Product -->
+            <field name="product_id" position="after">
+                <field name="job_order"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Inherit Manufacturing Order Search View -->
+    <record id="view_mrp_production_search_inherit_job_order" model="ir.ui.view">
+        <field name="name">mrp.production.search.inherit.job.order</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <!-- This makes Job Order searchable in the top search bar -->
+                <field name="job_order" string="Job Order"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
